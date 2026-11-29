@@ -20,6 +20,8 @@ jobs:
 
       - name: Regenerate apps.json
         run: python3 scripts/update_source.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit if changed
         run: |

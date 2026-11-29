@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import json
+import os
 import pathlib
 import re
 import sys
@@ -31,6 +32,8 @@ def api(path):
             "User-Agent": "nuvio-altsource-updater",
         },
     )
+    if token := os.environ.get("GITHUB_TOKEN"):
+        req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 
